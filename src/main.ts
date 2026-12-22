@@ -1,4 +1,5 @@
 import "./style.css";
+import { chooseScene, displays, type Mode, type Scene } from "./screens";
 import { display } from "./portrait";
 import { Conversation, reflect, type Answer } from "./engine";
 import {
@@ -13,6 +14,8 @@ import {
   Volume2,
   VolumeX,
   RotateCcw,
+  Monitor,
+  ChevronDown,
   ChevronRight,
   CornerDownLeft,
   LockKeyhole,
@@ -23,6 +26,8 @@ import {
   type IconNode,
 } from "lucide";
 const icons: Record<string, IconNode> = {
+  monitor: Monitor,
+  down: ChevronDown,
   book: BookOpen,
   cpu: Cpu,
   out: ArrowUpRight,
@@ -54,10 +59,38 @@ let paused = reduced.matches,
   audio: AudioContext | undefined;
 let state = "Listening",
   character = 0;
-const freeze = display(document.querySelector("canvas")!, () => [
-  state,
-  character,
-]);
+const greeting = "Hello, I’m ELIZA. What’s on your mind?";
+const selector = document.querySelector<HTMLSelectElement>("#display")!;
+const canvas = document.querySelector("canvas")!;
+for (const [key, name] of Object.entries(displays))
+  selector.add(new Option(name, key));
+let auto: Scene = "portrait",
+  screenText = greeting;
+function currentScene(): Scene {
+  const mode = selector.value as Mode;
+  return mode === "auto" ? auto : mode;
+}
+const { freeze, refresh } = display(canvas, () => {
+  const draft = state === "Reading" && !!input.value.trim();
+  return {
+    state,
+    character,
+    scene: currentScene(),
+    draft,
+    text: draft ? input.value : screenText,
+  };
+});
+function syncDisplay() {
+  const active = currentScene();
+  $("#display-name").textContent = displays[selector.value as Mode];
+  canvas.setAttribute("aria-label", "ELIZA display · " + displays[active]);
+  canvas.dataset.scene = active;
+  refresh();
+}
+selector.onchange = syncDisplay;
+const requested = new URLSearchParams(location.search).get("display");
+selector.value =
+  requested && Object.hasOwn(displays, requested) ? requested : "portrait";
 function motion() {
   const label = paused ? "Play animation" : "Pause animation";
   $("#motion").replaceChildren(icon(paused ? Play : Pause));
@@ -78,6 +111,7 @@ document.addEventListener("visibilitychange", motion);
 function status(text: string) {
   state = text;
   $("#mode").textContent = text;
+  if (paused) refresh();
 }
 function click() {
   if (!audio || !sound) return;
@@ -157,7 +191,13 @@ $("#story").onclick = () => {
   );
 };
 $("#credits").onclick = () => {
-  panel("A face made of light", "AnimSpec  /  24 frames per second");
+  panel("Inside the display", "AnimSpec  /  24 frames per second");
+  note(
+    "Pick a screen beside the pause button. Terminal shows your draft and ELIZA’s reply. Digital rain uses their letters. Auto chooses a scene from the matched rule. Try “I dream about the future” or “Are you a computer?”",
+  );
+  note(
+    "The built-in AnimSpec layers are code-block, rain, hypercube, gridhorizon, lissajous and mesh3d. The wave layer responds to the conversation.",
+  );
   note(
     "The historical ELIZA communicated in text. Here, a custom AnimSpec drawing plugin projects a 3D face into glowing contour lines, hiding the parts turned away from you.",
   );
@@ -277,7 +317,9 @@ function start() {
   latest = undefined;
   log.replaceChildren();
   input.value = "";
-  const greeting = "Hello, I’m ELIZA. What’s on your mind?";
+  screenText = greeting;
+  auto = "portrait";
+  syncDisplay();
   lines = ["ELIZA: " + greeting];
   inspect(message("ELIZA", greeting).head);
   const suggestions = make("section", "", "suggestions");
@@ -306,6 +348,9 @@ function send(text: string) {
   const a = bot.respond(text);
   lines.push("You: " + text, "ELIZA: " + a.reply);
   const { head, words } = message("ELIZA", "…");
+  screenText = "…";
+  auto = chooseScene(a.key, (lines.length - 1) / 2);
+  syncDisplay();
   status("Matching");
   click();
   log.scrollTop = log.scrollHeight;
@@ -316,6 +361,7 @@ function send(text: string) {
     cancelAnimationFrame(frame);
     finish = undefined;
     latest = a;
+    screenText = a.reply;
     words.textContent = a.reply;
     inspect(head, a);
     status(input.value ? "Reading" : "Listening");
@@ -339,7 +385,8 @@ function send(text: string) {
       status("Replying");
       character = letters[n].charCodeAt(0);
       if (n % 3 === 0) click();
-      words.textContent = letters.slice(0, n).join("") + "▍";
+      screenText = letters.slice(0, n).join("");
+      words.textContent = screenText + "▍";
       log.scrollTop = log.scrollHeight;
     }
     frame = requestAnimationFrame(type);

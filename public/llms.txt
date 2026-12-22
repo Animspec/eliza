@@ -3,6 +3,7 @@
 > Interactive interpretation of Joseph Weizenbaum’s 1966 ELIZA. English, deterministic, DOCTOR-inspired rules with a live AnimSpec portrait. An educational exhibit.
 
 - [Conversation terminal](https://animspec.github.io/eliza/) — choose an example or type a sentence. Open “Why this reply?” to inspect a rule and “Remix the reply” to change its template locally.
+- Use the screen picker next to Pause to switch between Portrait, Terminal, Digital rain, Hypercube, Horizon, Oscilloscope, Globe and Auto. Open with ?display=auto to select scenes by matched keyword. The Terminal and Digital rain modes use live frame labels from the draft or reply.
 - [ELIZA source](https://github.com/Animspec/eliza)
 - [English rules](https://github.com/Animspec/eliza/blob/main/src/engine.ts)
 - [Animated portrait](https://github.com/Animspec/eliza/blob/main/src/portrait.ts)

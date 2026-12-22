@@ -16,9 +16,18 @@
     <meta property="og:title" content="ELIZA — An AnimSpec experiment" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://animspec.github.io/eliza/" />
-    <meta property="og:description" content="Talk to a reimagining of the 1966 chatbot. Inspect each reply and remix its rules." />
-    <meta property="og:image" content="https://animspec.github.io/eliza/terminal.jpg" />
-    <meta property="og:image:alt" content="ELIZA's glowing green portrait beside a paper conversation transcript" />
+    <meta
+      property="og:description"
+      content="Talk to a reimagining of the 1966 chatbot. Inspect each reply and remix its rules."
+    />
+    <meta
+      property="og:image"
+      content="https://animspec.github.io/eliza/terminal.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="ELIZA's glowing green portrait beside a paper conversation transcript"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <title>ELIZA — An AnimSpec experiment</title>
   </head>
@@ -71,6 +80,11 @@
                 aria-label="Animated green portrait of ELIZA with an oscilloscope"
               ></canvas>
               <div id="mode">Listening</div>
+              <label class="display-picker" title="Change screen animation">
+                <i data-i="monitor"></i><span id="display-name">Portrait</span>
+                <i data-i="down"></i>
+                <select id="display" aria-label="Screen animation"></select>
+              </label>
               <button id="motion" aria-label="Pause animation"></button>
             </div>
           </div>

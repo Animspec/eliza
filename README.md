@@ -16,6 +16,25 @@ A playable exhibit inspired by Joseph Weizenbaum’s ELIZA at MIT. Talk to a rul
 
 ![The rule inspector](screenshots/inspector.jpg)
 
+## Switch the screen
+
+![Six native AnimSpec display modes](screenshots/displays.jpg)
+
+Open **Portrait** beside the pause button. The selector changes the render while keeping the conversation, draft and rule history intact. The default is the original portrait. Link directly to a mode by appending `?display=terminal`, for example, to the site URL. Only the mode name is read from the URL.
+
+| Selection | URL value | What drives it |
+| --- | --- | --- |
+| Portrait | portrait | ELIZA portrait plugin and a native wave |
+| Terminal | terminal | The code-block layer types your draft, then ELIZA’s reply. The newest lines fit the available space and the transcript keeps the full text. |
+| Digital rain | rain | The rain layer streams the letters of the current draft or answer. |
+| Hypercube | hypercube | A four-dimensional wireframe rotates through the xw plane. |
+| Horizon | horizon | A gridhorizon sunset pulses during a reply. |
+| Oscilloscope | scope | Three lissajous traces follow the waveform. |
+| Globe | globe | A mesh3d point cloud rotates using 540 fixed spherical coordinates. |
+| Auto | auto | The rule inspector’s keyword selects the next scene. Try a dream, a computer, a feeling or a memory. |
+
+Auto starts in Portrait. Rules without an assigned scene cycle through Globe, Terminal and Portrait by turn number. The pause button freezes movement while letting the screen update for new text. No display choice changes the conversation rules. See `src/screens.ts` for the AnimSpec layers, scene selection and text wrapping.
+
 ## Run locally
 
 Use Node.js 24 and npm. The static build is already in `docs/`. To serve that build without installing Node dependencies, run `python3 -m http.server 4173 --directory docs --bind 127.0.0.1` and open http://127.0.0.1:4173/.

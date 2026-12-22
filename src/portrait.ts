@@ -7,6 +7,7 @@ import {
   type SignalFrame,
   type AnimSpec,
 } from "animspec";
+import { scenes, screenFrame, type ScreenData } from "./screens.ts";
 import mesh from "./mesh.json" with { type: "json" };
 
 const W = 440,
@@ -216,11 +217,9 @@ export function signal(
     energy: state === "Matching" ? 1 : state === "Reading" ? 0.6 : 0,
   };
 }
-export function display(
-  canvas: HTMLCanvasElement,
-  read: () => [string, number],
-) {
+export function display(canvas: HTMLCanvasElement, read: () => ScreenData) {
   const g = canvas.getContext("2d")!;
+  const host = g as unknown as Parameters<typeof drawSpec>[0];
   const scope = document.createElement("canvas");
   scope.width = 728;
   scope.height = 90;
@@ -229,40 +228,107 @@ export function display(
     token = 0,
     paused = false,
     origin = performance.now();
-  function paint(now: number) {
-    const i = paused ? 0 : Math.floor((now - origin) * 0.024);
-    if (i !== last) {
-      const f = signal(
-        i,
-        ...(paused ? (["Listening", 0] as [string, number]) : read()),
+  let ratio = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+  let cssHeight = canvas.clientHeight;
+  function draw(i: number) {
+    const data = read();
+    const { scene } = data;
+    const frame = signal(
+      i,
+      paused ? "Listening" : data.state,
+      paused ? 0 : data.character,
+    );
+    const height = scene === "rain" || scene === "horizon" ? 440 : 788;
+    const width =
+      scene === "portrait"
+        ? 880
+        : Math.round(height * Math.max(0.5, Math.min(3, ratio)));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    if (scene === "portrait") {
+      drawSpec(host, canvas, frame, spec, opts);
+    } else {
+      // The code-block primitive sizes its font relative to 1080p. A taller
+      // logical page keeps the type readable on short screens. Only send
+      // enough lines to fit between the controls and the waveform.
+      const pageHeight =
+        scene === "terminal"
+          ? Math.max(
+              height,
+              Math.round((height * 244) / Math.max(150, cssHeight)),
+            )
+          : height;
+      const rowHeight = Math.round(((pageHeight * 64) / 1080) * 1.4);
+      const rows = Math.max(
+        2,
+        Math.min(
+          5,
+          Math.floor((height * 0.82 - pageHeight * 0.235) / rowHeight) - 1,
+        ),
       );
-      drawSpec(
-        g as unknown as Parameters<typeof drawSpec>[0],
-        canvas,
-        f,
-        spec,
-        opts,
-      );
+      const f = screenFrame(frame, data, width / pageHeight, paused, rows);
+      drawSpec(host, { width, height: pageHeight }, f, scenes[scene], opts);
+      // Tint the white ink of the built-in text primitives like the CRT.
+      g.save();
+      if (scene === "terminal" || scene === "rain") {
+        g.globalCompositeOperation = "multiply";
+        g.fillStyle = "#9affd1";
+        g.fillRect(0, 0, width, height);
+      }
+      g.globalCompositeOperation = "screen";
+      g.fillStyle = scene === "horizon" ? "#211727" : "#051e19";
+      g.fillRect(0, 0, width, height);
+      g.restore();
+    }
+    if (scene === "portrait" || scene === "terminal") {
       drawSpec(
         pen as unknown as Parameters<typeof drawSpec>[0],
         scope,
-        f,
+        frame,
         wave,
         opts,
       );
       g.save();
       g.globalCompositeOperation = "screen";
-      g.drawImage(scope, 76, 625);
+      g.drawImage(
+        scope,
+        width * 0.086,
+        scene === "portrait" ? 625 : 657,
+        width * 0.828,
+        90,
+      );
       g.restore();
+    }
+  }
+  function paint(now: number) {
+    const i = paused ? 0 : Math.floor((now - origin) * 0.024);
+    if (i !== last) {
+      draw(i);
       last = i;
     }
     if (!paused) token = requestAnimationFrame(paint);
   }
-  return (freeze: boolean) => {
+  function refresh() {
+    if (paused) draw(0);
+    else last = -1;
+  }
+  new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    if (width && height) {
+      ratio = width / height;
+      cssHeight = height;
+      refresh();
+    }
+  }).observe(canvas);
+  document.fonts.ready.then(refresh);
+  function freeze(value: boolean) {
     cancelAnimationFrame(token);
-    paused = freeze;
+    paused = value;
     origin = performance.now();
     last = -1;
     paint(origin);
-  };
+  }
+  return { freeze, refresh };
 }
