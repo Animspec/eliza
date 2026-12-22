@@ -1,0 +1,14 @@
+# ELIZA • An AnimSpec experiment
+
+> Interactive interpretation of Joseph Weizenbaum’s 1966 ELIZA. English, deterministic, DOCTOR-inspired rules with a live AnimSpec portrait. An educational exhibit.
+
+- [Conversation terminal](https://animspec.github.io/eliza/) — choose an example or type a sentence. Open “Why this reply?” to inspect a rule and “Remix the reply” to change its template locally.
+- [ELIZA source](https://github.com/Animspec/eliza)
+- [English rules](https://github.com/Animspec/eliza/blob/main/src/engine.ts)
+- [Animated portrait](https://github.com/Animspec/eliza/blob/main/src/portrait.ts)
+- [1966 paper](https://doi.org/10.1145/365153.365168)
+- [AnimSpec](https://github.com/Animspec/animspec)
+- [Character guide](https://animspec.github.io/character-guide/)
+- [Video director](https://animspec.github.io/video-director/)
+
+The script is new. The historical system was text-based. An in-memory session stores a conversation until reset or reload. Download is manual. No hosted language model or therapeutic service is provided.

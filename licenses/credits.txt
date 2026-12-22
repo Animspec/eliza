@@ -1,0 +1,33 @@
+ELIZA • An AnimSpec experiment
+
+The portrait mesh in src/mesh.json was derived from the Google MediaPipe
+canonical face model. Copyright The MediaPipe Authors, Apache License 2.0.
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Modified for this exhibit by rounding coordinates, retaining indexed
+triangles, omitting materials and adding a procedural cranium and neck.
+See mediapipe-license.txt.
+
+The AnimSpec interpreter and plugin API are distributed under Apache 2.0.
+See LICENSE and NOTICE. This web build supplies a browser canvas and fonts.
+The pulse and portrait are generated locally. The facial animation and
+English responses are modern interpretations created for this exhibit.
+
+The portrait plugin in src/portrait.ts is provided under the MIT License.
+Copyright (c) 2026 ELIZA portrait contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
