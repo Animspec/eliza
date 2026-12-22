@@ -34,6 +34,18 @@ Run `npm run offline` to type-check, rebuild `docs/` and make a self-contained `
 
 The static site is built into `docs/` using relative asset paths. Run `npm run offline` and `npm test` after making changes, then include the updated `docs/` folder in the commit. No API keys or server-side application are required.
 
+GitHub Pages serves the root of the dedicated `gh-pages` branch. Pushing to `main` alone does not update the live site. To publish a tested build, commit the rebuilt files to `main`, then run these commands at the repository root in a POSIX shell.
+
+```sh
+git push origin main &&
+git fetch origin gh-pages &&
+tree=$(git rev-parse main:docs) &&
+release=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish ELIZA from $(git rev-parse --short main)") &&
+git push origin "$release:refs/heads/gh-pages"
+```
+
+The release commit reuses the exact tree from `main:docs` and keeps the existing Pages history. Check the [deployment](https://github.com/Animspec/eliza/actions) and verify a reply on the live site.
+
 ## How it works
 
 - **src/engine.ts** contains the priority-ordered English regex rules. Each rule can have several answers. An asterisk inserts the reflected phrase. A single previous topic can be recalled once when nothing matches. Session resets also reset the counters. Responses can be repetitive and grammatically awkward. This is an educational demonstration, unsuitable for counseling or crisis support.
