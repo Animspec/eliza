@@ -31,3 +31,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Original project code uses Apache 2.0 except where separately licensed.
+Original teaching text and exhibit artwork use CC BY 4.0. Historical sources,
+third-party components and visitors’ own conversations remain separate.
+https://creativecommons.org/licenses/by/4.0/
+Credit AnimSpec and named creators, retain notices, link to the source and
+license, and identify changes. AnimSpec logos and branding are reserved.
+https://github.com/Animspec/eliza
