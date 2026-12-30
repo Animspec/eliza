@@ -1,0 +1,45 @@
+ELIZA • An AnimSpec experiment
+https://github.com/Animspec/eliza
+
+Original exhibit software uses the Apache License 2.0. Original teaching
+material and artwork use CC BY 4.0. Retain credits and describe changes.
+https://creativecommons.org/licenses/by/4.0/
+
+The portrait plugin remains MIT licensed. The face mesh adapts the
+MediaPipe canonical face model (Apache 2.0). The web build includes
+AnimSpec, Inter, IBM Plex Mono and Lucide. See public/licenses/credits.txt
+for mesh changes and the MIT text, public/mediapipe-license.txt for the
+model terms and public/licenses/ for other component licenses.
+The engine notice follows.
+
+animspec
+Copyright 2026 Tosin Akinosho
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes icon bitmaps derived from pixelarticons (MIT), which ship
+inside the library as pre-rasterised data:
+
+  pixelarticons      MIT (bitmaps derived from its SVG set are bundled)
+
+This product ships the following fonts inside the library as registered font
+data (see the licence texts under assets/fonts/):
+
+  DejaVu Sans Mono   Bitstream Vera licence (LICENSE-DejaVu.txt)
+  JetBrains Mono     SIL OFL 1.1 (LICENSE-JetBrainsMono.txt)
+  IBM Plex Mono      SIL OFL 1.1 (LICENSE-IBMPlexMono.txt)
+
+This product depends on third-party software distributed under its own terms:
+
+  @napi-rs/canvas    MIT
+
+This product includes SPDX license and exception identifiers, embedded as data
+so a plugin's licence can be validated offline (src/spdxData.ts):
+
+  spdx-license-ids   CC0-1.0 (license identifier list)
+  spdx-exceptions    CC-BY-3.0 (license exception identifier list; data from
+                     the SPDX License List, https://spdx.org/licenses/)
+
+Build-time only (used by the icon generator, not shipped):
+
+  @resvg/resvg-js    MPL-2.0

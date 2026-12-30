@@ -1,5 +1,7 @@
 # ELIZA • An AnimSpec experiment
 
+[![Code license Apache 2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE) [![Teaching materials CC BY 4.0](https://img.shields.io/badge/teaching_materials-CC_BY_4.0-007568)](#licensing-and-reuse)
+
 [**Talk to ELIZA**](https://animspec.github.io/eliza/) · [AI guide](https://animspec.github.io/eliza/llms.txt)
 
 A playable exhibit inspired by Joseph Weizenbaum’s ELIZA at MIT. Talk to a rule-based chatbot, inspect an answer and remix the sentence that produced it. The animated face and the small English script are original interpretations. The historical interface was text-based.
@@ -79,6 +81,14 @@ Read [Weizenbaum’s 1966 paper in Communications of the ACM](https://doi.org/10
 
 The [MediaPipe canonical face model](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj) is distributed under Apache 2.0. The checked-in mesh contains rounded coordinates, indexed triangles and an added cranium and neck. To regenerate, download that OBJ and run `python3 tools/mesh.py path/to/canonical_face_model.obj` from this folder. The runtime needs no tracking library or face capture.
 
-See public/licenses and public/mediapipe-license.txt for component notices. The portrait plugin is MIT-licensed. Other project files have no general license grant. The AnimSpec mark identifies the engine.
-
 Explore [AnimSpec](https://github.com/Animspec/animspec), the [Character Guide](https://animspec.github.io/character-guide/) and [Video Director](https://animspec.github.io/video-director/).
+
+## Licensing and reuse
+
+Original exhibit software, including the new conversation rules, uses [Apache 2.0](LICENSE). The [portrait plugin](src/portrait.ts) keeps its [MIT license](public/licenses/credits.txt). The adapted face mesh retains the [MediaPipe Apache 2.0 terms](public/mediapipe-license.txt). See [component credits](public/licenses/) for modifications, font and icon notices.
+
+Original teaching text, walkthroughs and original exhibit artwork use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This grant excludes the historical ELIZA program, published papers, third-party elements and conversations supplied by visitors. Read the [offline credits](public/licenses/credits.txt) before sharing a copy.
+
+When sharing code, include the [Apache license](LICENSE), retain applicable [notices](NOTICE) and mark modified files. For CC BY material, credit AnimSpec and any named creators, link to the source and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), keep existing notices and describe your changes.
+
+These terms cover only rights the contributors can grant. Third-party materials retain their own terms. Identify the license and source of each community asset before reuse. Private and preview-only assets, including Juno, are excluded. AnimSpec logos and branding are reserved. Attribution does not imply endorsement.
